@@ -466,14 +466,14 @@ tr.tr-overdue td { background: #fff1f2; }
       '<nav class="nav-links" id="nav-links">' +
       '<a href="/"' + act('/') + '>Home</a><a href="/equipment"' + act('/equipment') + '>Equipment</a>' +
       '<a href="/donate"' + act('/donate') + '>Donate</a>' +
-      '<a href="#" data-open-chat>🤖 AI Assistant</a>';
+      '';
     if (u) {
       var badge = me.overdue_count > 0 ? '<span class="nav-badge" title="Overdue rentals">' + me.overdue_count + '</span>' : '';
       html += '<a href="' + u.dashboard + '"' + act(u.dashboard) + '>My dashboard' + badge + '</a>' +
         '<span class="role-pill">' + MS.esc(u.role_label) + '</span>' +
         '<button class="btn btn-ghost btn-sm" id="logout-btn" type="button">Log out</button>';
     } else {
-      html += '<a class="renter-link" href="/signup?type=renter">Renter</a>' +
+      html += '<a class="renter-link" href="/signup/renter">Renter</a>' +
         '<a class="btn btn-ghost btn-sm" href="/login">Log in</a>' +
         '<a class="btn btn-primary btn-sm" style="--t1:#f43f5e;--t2:#7c3aed" href="/signup">Sign up</a>';
     }

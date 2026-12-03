@@ -340,6 +340,9 @@ tr.tr-overdue td { background: #fff1f2; }
 .back-btn { display: inline-flex; align-items: center; gap: .4rem; border: 1.5px solid var(--line, #e5e7eb); background: #fff; color: #334155; font: 700 .9rem var(--font-body, system-ui); padding: .45rem 1rem .45rem .8rem; border-radius: 999px; cursor: pointer; box-shadow: 0 2px 8px rgba(15,23,42,.06); }
 .back-btn:hover { background: #f1f5f9; transform: translateX(-2px); }
 .admin-link:hover { background: #fff1f2 !important; }
+.field-error { color: #be123c; font-size: .82rem; font-weight: 600; margin-top: .3rem; line-height: 1.35; }
+.field-error::before { content: "⚠ "; }
+input.invalid, select.invalid, textarea.invalid { border-color: #e11d48 !important; background: #fff7f8 !important; }
 </style>
 </head>
 <body class="theme-renter">
@@ -466,14 +469,14 @@ tr.tr-overdue td { background: #fff1f2; }
       '<nav class="nav-links" id="nav-links">' +
       '<a href="/"' + act('/') + '>Home</a><a href="/equipment"' + act('/equipment') + '>Equipment</a>' +
       '<a href="/donate"' + act('/donate') + '>Donate</a>' +
-      '<a href="#" data-open-chat>🤖 AI Assistant</a>';
+      '';
     if (u) {
       var badge = me.overdue_count > 0 ? '<span class="nav-badge" title="Overdue rentals">' + me.overdue_count + '</span>' : '';
       html += '<a href="' + u.dashboard + '"' + act(u.dashboard) + '>My dashboard' + badge + '</a>' +
         '<span class="role-pill">' + MS.esc(u.role_label) + '</span>' +
         '<button class="btn btn-ghost btn-sm" id="logout-btn" type="button">Log out</button>';
     } else {
-      html += '<a class="renter-link" href="/signup?type=renter">Renter</a>' +
+      html += '<a class="renter-link" href="/signup/renter">Renter</a>' +
         '<a class="btn btn-ghost btn-sm" href="/login">Log in</a>' +
         '<a class="btn btn-primary btn-sm" style="--t1:#f43f5e;--t2:#7c3aed" href="/signup">Sign up</a>';
     }
@@ -679,6 +682,48 @@ tr.tr-overdue td { background: #fff1f2; }
 })();
 </script>
 <script>
+/* ===== field validation helper: shows the error under the input box ===== */
+window.FV = (function () {
+  function anchor(el) { return el.closest('.pw') || el; }
+  function clearOne(el) {
+    el.classList.remove('invalid'); el.removeAttribute('aria-invalid');
+    var n = anchor(el).nextElementSibling;
+    if (n && n.classList.contains('field-error')) n.remove();
+  }
+  function set(el, msg) {
+    clearOne(el);
+    el.classList.add('invalid'); el.setAttribute('aria-invalid', 'true');
+    var d = document.createElement('div'); d.className = 'field-error'; d.setAttribute('role', 'alert'); d.textContent = msg;
+    anchor(el).insertAdjacentElement('afterend', d);
+    var ev = el.tagName === 'FIELDSET' ? 'change' : 'input';
+    el.addEventListener(ev, function once() { clearOne(el); el.removeEventListener(ev, once); });
+    el.addEventListener('change', function once2() { clearOne(el); el.removeEventListener('change', once2); });
+  }
+  function clearAll(form) {
+    form.querySelectorAll('.invalid').forEach(clearOne);
+    form.querySelectorAll('.field-error').forEach(function (n) { n.remove(); });
+  }
+  /* checks = [[element, function returning an error text or ''], ...]; true when everything is fine */
+  function run(form, checks) {
+    clearAll(form);
+    var first = null;
+    checks.forEach(function (c) {
+      var msg = c[1]();
+      if (msg) { set(c[0], msg); if (!first) first = c[0]; }
+    });
+    if (first) { first.scrollIntoView({ block: 'center', behavior: 'smooth' }); if (first.focus && first.tagName !== 'FIELDSET') first.focus({ preventScroll: true }); }
+    return !first;
+  }
+  /* server error -> put it under the matching field, else return false so the caller can show a banner */
+  function server(msg, map) {
+    for (var i = 0; i < map.length; i++) { if (map[i][0].test(msg)) { set(map[i][1], msg); map[i][1].scrollIntoView({ block: 'center', behavior: 'smooth' }); return true; } }
+    return false;
+  }
+  var RE = { email: /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/, phone: /^[0-9]{10}$/ };
+  return { set: set, clearAll: clearAll, run: run, server: server, RE: RE };
+})();
+</script>
+<script>
 /* ===== renter.js ===== */
 /* Renter dashboard - with the overdue / due-soon alerts */
 (function () {
@@ -767,11 +812,15 @@ tr.tr-overdue td { background: #fff1f2; }
         b.addEventListener('click', function () {
           var inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/png,image/jpeg,image/webp,image/gif';
           inp.onchange = async function () {
-            if (!inp.files[0]) return;
-            var fd = new FormData(); fd.append('image', inp.files[0]);
+            FV.clearAll(b.parentElement);
+            var file = inp.files[0];
+            if (!file) return;
+            if (!/^image\/(png|jpe?g|webp|gif)$/.test(file.type)) { FV.set(b, 'Please choose a PNG, JPG, WEBP or GIF photo.'); return; }
+            if (file.size > 4 * 1024 * 1024) { FV.set(b, 'That photo is too large. It must be under 4 MB.'); return; }
+            var fd = new FormData(); fd.append('image', file);
             b.disabled = true;
             try { var r = await MS.api('/api/equipment/' + b.dataset.photo + '/photo', { form: fd }); MS.toast(r.message, 'success'); load(); }
-            catch (e) { MS.toast(e.message, 'error'); b.disabled = false; }
+            catch (e) { FV.set(b, e.message); b.disabled = false; }
           };
           inp.click();
         });
