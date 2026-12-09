@@ -365,12 +365,11 @@ textarea { resize: vertical; }
               <button type="button">high sugar and thirsty</button>
               <button type="button">snoring and sleep apnea</button>
             </div>
-            <p class="model-note" id="model-note"></p>
           </form>
 
           <div class="hero-cta">
             <a class="btn btn-accent" href="/equipment">Browse equipment</a>
-            <a class="btn btn-ghost-light" href="/signup?type=donor">❤ Become a donor</a>
+            <a class="btn btn-ghost-light" href="signupdonor.html">❤ Become a donor</a>
           </div>
         </div>
 
@@ -409,7 +408,7 @@ textarea { resize: vertical; }
               <h3>Donor</h3>
               <p>Give equipment you no longer need, free of cost.</p>
               <ul><li>List equipment with photo &amp; address</li><li>See who wants your item</li><li>Track every item you gave</li></ul>
-              <a class="btn btn-primary" style="--t1:#f43f5e;--t2:#f97316" href="/signup?type=donor">Join as Donor</a>
+              <a class="btn btn-primary" style="--t1:#f43f5e;--t2:#f97316" href="signupdonor.html">Join as Donor</a>
             </div>
           </article>
           <article class="role-card role-renter reveal">
@@ -418,7 +417,7 @@ textarea { resize: vertical; }
               <h3>Renter</h3>
               <p>Rent equipment at a low daily price.</p>
               <ul><li>Pick dates, see the total instantly</li><li>Get an alert when a rental is overdue</li><li>Know exactly what you spent</li></ul>
-              <a class="btn btn-primary" style="--t1:#4f46e5;--t2:#7c3aed" href="/signup?type=renter">Join as Renter</a>
+              <a class="btn btn-primary" style="--t1:#4f46e5;--t2:#7c3aed" href="signuprenter.html">Join as Renter</a>
             </div>
           </article>
           <article class="role-card role-receiver reveal">
@@ -427,7 +426,7 @@ textarea { resize: vertical; }
               <h3>Receiver</h3>
               <p>Receive donated equipment for free.</p>
               <ul><li>Request free donated equipment</li><li>Get the donor's contact when approved</li><li>Follow every request's status</li></ul>
-              <a class="btn btn-primary" style="--t1:#059669;--t2:#14b8a6" href="/signup?type=receiver">Join as Receiver</a>
+              <a class="btn btn-primary" style="--t1:#059669;--t2:#14b8a6" href="signupreceiver.html">Join as Receiver</a>
             </div>
           </article>
         </div>
@@ -494,7 +493,7 @@ textarea { resize: vertical; }
     <section class="cta">
       <div class="container cta-inner">
         <div><h2>Got equipment sitting unused?</h2><p>Donate it. Someone nearby needs it today.</p></div>
-        <a class="btn btn-accent btn-lg" href="/signup?type=donor">Start donating</a>
+        <a class="btn btn-accent btn-lg" href="signupdonor.html">Start donating</a>
       </div>
     </section>
   </main>
@@ -615,16 +614,16 @@ textarea { resize: vertical; }
       '<nav class="nav-links" id="nav-links">' +
       '<a href="/"' + act('/') + '>Home</a><a href="/equipment"' + act('/equipment') + '>Equipment</a>' +
       '<a href="/donate"' + act('/donate') + '>Donate</a>' +
-      '<a href="#" data-open-chat>🤖 AI Assistant</a>';
+      '';
     if (u) {
       var badge = me.overdue_count > 0 ? '<span class="nav-badge" title="Overdue rentals">' + me.overdue_count + '</span>' : '';
       html += '<a href="' + u.dashboard + '"' + act(u.dashboard) + '>My dashboard' + badge + '</a>' +
         '<span class="role-pill">' + MS.esc(u.role_label) + '</span>' +
         '<button class="btn btn-ghost btn-sm" id="logout-btn" type="button">Log out</button>';
     } else {
-      html += '<a class="renter-link" href="/signup?type=renter">Renter</a>' +
+      html += '<a class="renter-link" href="signuprenter.html">Renter</a>' +
         '<a class="btn btn-ghost btn-sm" href="/login">Log in</a>' +
-        '<a class="btn btn-primary btn-sm" style="--t1:#f43f5e;--t2:#7c3aed" href="/signup">Sign up</a>';
+        '<a class="btn btn-primary btn-sm" style="--t1:#f43f5e;--t2:#7c3aed" href="signup.html">Sign up</a>';
     }
     h.innerHTML = html + '</nav></div>';
     var t = document.getElementById('nav-toggle'), l = document.getElementById('nav-links');
@@ -641,7 +640,7 @@ textarea { resize: vertical; }
     if (!f) return;
     f.innerHTML = '<div class="container footer-grid"><div><a class="brand brand-light" href="/">' + LOGO + '<span>Care<b>Loop</b></span></a>' +
       '<p style="margin-top:.8rem">An AI-powered medical equipment rental and donation system. Describe the symptoms, get the equipment, rent it or receive it free.</p></div>' +
-      '<div><h4>Explore</h4><a href="/equipment">Browse equipment</a><a href="/donate">Donate equipment</a><a href="/signup">Create an account</a><a href="/login">Log in</a><a href="/login?role=admin">Admin login</a></div>' +
+      '<div><h4>Explore</h4><a href="/equipment">Browse equipment</a><a href="/donate">Donate equipment</a><a href="signup.html">Create an account</a><a href="/login">Log in</a><a href="/login?role=admin">Admin login</a></div>' +
       '<div><h4>Good to know</h4><p>The AI assistant only suggests equipment from the symptoms you describe. It is not a doctor, so please ask a medical professional for a diagnosis.</p></div></div>' +
       '<div class="container footer-bottom">© ' + new Date().getFullYear() + ' CareLoop · College project · All addresses and people shown are sample data.</div>';
   }
@@ -855,14 +854,6 @@ textarea { resize: vertical; }
   document.querySelectorAll('.symptom-ex button').forEach(function (b) {
     b.addEventListener('click', function () { $('symptom-input').value = b.textContent; MS.openChat(b.textContent); });
   });
-
-  /* show that the pickle file was really loaded */
-  MS.api('/api/assistant/status').then(function (s) {
-    $('model-note').textContent = s.source === 'model'
-      ? (s.file ? '🧠 Model loaded from ' + s.file + ' · TF-IDF + cosine similarity · ' + s.n_rows + ' records · ' + s.n_diseases + ' conditions · ' + s.n_devices + ' devices'
-        : '🧠 Model loaded from symptom_model.pkl · trained on ' + s.n_rows + ' examples · ' + Math.round((s.cv_accuracy || 0) * 100) + '% cross-validated accuracy')
-      : 'Using built-in keyword rules (the model file could not be loaded).';
-  }).catch(function () {});
 })();
 </script>
 </body>
