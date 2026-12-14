@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create your Receiver account · CareLoop</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== common.css ===== */
+/* ===== CareLoop - colourful stylesheet ===== */
+:root {
+  --ink: #1b2540;
+  --ink-2: #4a5675;
+  --muted: #7a869f;
+  --line: #e6eaf5;
+  --bg: #f8f9ff;
+  --teal: #0d9488;
+  --teal-d: #0f766e;
+  --blue: #3b82f6;
+  --indigo: #4f46e5;
+  --violet: #7c3aed;
+  --coral: #f43f5e;
+  --orange: #f97316;
+  --sun: #fbbf24;
+  --green: #10b981;
+  --pink: #ec4899;
+  --radius: 20px;
+  --shadow: 0 12px 30px -14px rgba(40, 50, 110, .28);
+  --shadow-lg: 0 28px 60px -22px rgba(40, 50, 110, .4);
+  --font-head: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  /* theme colours (overridden for each dashboard) */
+  --t1: var(--teal); --t2: var(--blue); --tsoft: #e0f7f4; --tink: var(--teal-d);
+}
+.theme-donor    { --t1: #f43f5e; --t2: #f97316; --tsoft: #ffe9ec; --tink: #be123c; }
+.theme-renter   { --t1: #4f46e5; --t2: #7c3aed; --tsoft: #e9e8ff; --tink: #3730a3; }
+.theme-receiver { --t1: #059669; --t2: #14b8a6; --tsoft: #dcf8ec; --tink: #047857; }
+.theme-admin    { --t1: #1e3a8a; --t2: #7c3aed; --tsoft: #e6ebff; --tink: #1e3a8a; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; font-family: var(--font-body); color: var(--ink); background: var(--bg); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: var(--indigo); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1, h2, h3, h4 { font-family: var(--font-head); line-height: 1.2; margin: 0 0 .5rem; color: var(--ink); letter-spacing: -.01em; }
+h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); font-weight: 800; }
+h2 { font-size: clamp(1.5rem, 2.8vw, 2.15rem); font-weight: 800; }
+h3 { font-size: 1.1rem; font-weight: 700; }
+p { margin: 0 0 1rem; }
+.container { width: min(1200px, 100% - 2.5rem); margin-inline: auto; }
+.small { font-size: .85rem; }
+.muted { color: var(--muted); }
+.center-text { text-align: center; }
+code { background: #eef0ff; padding: .1rem .4rem; border-radius: 6px; font-size: .85em; }
+
+/* ---------- buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: .4rem; padding: .72rem 1.3rem; border-radius: 999px; border: 1.5px solid transparent; font: 600 .95rem var(--font-body); cursor: pointer; transition: transform .15s, box-shadow .15s, filter .15s; text-decoration: none !important; }
+.btn:hover { transform: translateY(-2px); }
+.btn-sm { padding: .45rem .95rem; font-size: .85rem; }
+.btn-lg { padding: .95rem 1.8rem; font-size: 1.05rem; }
+.btn-block { width: 100%; }
+.btn-primary { background: linear-gradient(135deg, var(--t1), var(--t2)); color: #fff; box-shadow: 0 10px 20px -10px var(--t1); }
+.btn-primary:hover { filter: brightness(1.08); }
+.btn-accent { background: linear-gradient(135deg, #fbbf24, #f97316); color: #3b1d00; box-shadow: 0 10px 20px -10px #f97316; }
+.btn-soft { background: var(--tsoft); color: var(--tink); }
+.btn-soft:hover { filter: brightness(.96); }
+.btn-ghost { background: #fff; border-color: var(--line); color: var(--ink-2); }
+.btn-ghost:hover { border-color: var(--t1); }
+.btn-ghost-light { background: rgba(255,255,255,.22); border-color: rgba(255,255,255,.7); color: #fff; }
+.btn-white { background: #fff; color: var(--tink); box-shadow: 0 10px 20px -10px rgba(0,0,0,.4); }
+.btn-danger { background: #fff1f2; color: #e11d48; }
+.inline-form { display: inline; margin: 0; }
+
+/* ---------- navigation ---------- */
+.nav { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.9); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: linear-gradient(90deg, #f43f5e, #fbbf24, #10b981, #3b82f6, #7c3aed); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; min-height: 70px; gap: 1rem; }
+.brand { display: inline-flex; align-items: center; gap: .6rem; font: 800 1.25rem var(--font-head); color: var(--ink); text-decoration: none !important; }
+.brand b { background: linear-gradient(90deg, var(--coral), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.brand-mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: #fff; background: linear-gradient(135deg, #f43f5e, #f97316); box-shadow: 0 8px 16px -8px #f43f5e; }
+.brand-light { color: #fff; }
+.nav-links { display: flex; align-items: center; gap: .3rem; }
+.nav-links > a:not(.btn) { padding: .5rem .9rem; border-radius: 999px; color: var(--ink-2); font-weight: 600; font-size: .94rem; text-decoration: none; }
+.nav-links > a:not(.btn):hover { background: #eef0ff; color: var(--indigo); }
+.nav-links > a.active { background: #eef0ff; color: var(--indigo); }
+.role-pill { display: inline-flex; align-items: center; gap: .4rem; padding: .3rem .8rem; border-radius: 999px; font: 700 .76rem var(--font-body); background: var(--tsoft); color: var(--tink); margin-left: .4rem; }
+.nav-toggle { display: none; background: none; border: 0; padding: .5rem; cursor: pointer; }
+.nav-toggle span { display: block; width: 24px; height: 2.5px; background: var(--ink); margin: 5px 0; border-radius: 2px; }
+
+/* ---------- flash ---------- */
+.flash-wrap { margin-top: 1rem; display: grid; gap: .6rem; }
+.flash { display: flex; justify-content: space-between; gap: 1rem; padding: .85rem 1.1rem; border-radius: 14px; font-weight: 500; border: 1px solid; animation: slidein .3s ease; }
+.flash-success { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+.flash-error { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+.flash-info { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+.flash-x { background: none; border: 0; font-size: 1.3rem; line-height: 1; cursor: pointer; color: inherit; }
+@keyframes slidein { from { opacity: 0; transform: translateY(-8px); } }
+/* ---------- sections ---------- */
+.section { padding: 4.5rem 0; }
+.section.tight { padding: 2.5rem 0 4rem; }
+.section-tint { background: linear-gradient(180deg, #fff7ed, #fdf2ff 60%, var(--bg)); }
+.section-head { margin-bottom: 2rem; }
+.section-head.row { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
+.section-head.center { text-align: center; }
+.page-head { position: relative; overflow: hidden; background: linear-gradient(120deg, #4f46e5, #7c3aed 55%, #ec4899); color: #fff; padding: 3rem 0 3.2rem; }
+.page-head::after { content: ""; position: absolute; right: -80px; top: -90px; width: 320px; height: 320px; border-radius: 50%; background: rgba(255,255,255,.12); }
+.page-head h1 { color: #fff; font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+.page-head p { color: rgba(255,255,255,.9); margin: 0; }
+.page-head .container { position: relative; z-index: 1; }
+
+/* ---------- equipment cards ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.5rem; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: .25s; height: 100%; display: flex; flex-direction: column; box-shadow: 0 4px 14px -10px rgba(40,50,110,.3); }
+.card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+.equip-img { position: relative; display: block; overflow: hidden; }
+.equip-img img { width: 100%; aspect-ratio: 4/3; object-fit: cover; transition: transform .5s; }
+.card:hover .equip-img img { transform: scale(1.06); }
+.badge { position: absolute; top: .8rem; left: .8rem; padding: .32rem .8rem; border-radius: 999px; font: 800 .74rem var(--font-body); letter-spacing: .02em; box-shadow: 0 6px 12px -6px rgba(0,0,0,.4); }
+.badge-free { background: #22c55e; color: #fff; }
+.badge-rent { background: #fbbf24; color: #3b2300; }
+.equip-body { padding: 1.1rem 1.2rem 1.2rem; display: flex; flex-direction: column; flex: 1; }
+.chip { display: inline-block; align-self: flex-start; background: #eef0ff; color: var(--indigo); font: 700 .74rem var(--font-body); padding: .22rem .7rem; border-radius: 999px; margin-bottom: .55rem; }
+.chip-warn { background: #fef3c7; color: #92400e; margin-left: .3rem; }
+.equip-body h3 a { color: var(--ink); text-decoration: none; }
+.equip-body h3 a:hover { color: var(--indigo); }
+.loc { display: flex; gap: .4rem; align-items: flex-start; color: var(--ink-2); font-size: .88rem; margin-bottom: 1rem; }
+.loc svg { flex: none; margin-top: .2rem; color: var(--coral); }
+.equip-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; gap: .6rem; padding-top: .9rem; border-top: 1px dashed var(--line); }
+.price { font: 800 1.12rem var(--font-head); color: #ea580c; }
+.price-free { color: #16a34a; }
+
+label { display: block; font: 600 .85rem var(--font-body); color: var(--ink-2); margin-bottom: 1rem; }
+input[type=text], input[type=email], input[type=password], input[type=tel], input[type=number], input[type=date], input[type=search], input[type=file], select, textarea { width: 100%; margin-top: .35rem; padding: .75rem .9rem; border: 1.5px solid var(--line); border-radius: 14px; font: 400 .95rem var(--font-body); color: var(--ink); background: #fff; transition: border .15s, box-shadow .15s; }
+input:focus, select:focus, textarea:focus { outline: 0; border-color: var(--t1); box-shadow: 0 0 0 4px rgba(99,102,241,.15); }
+textarea { resize: vertical; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+.pw { position: relative; display: block; }
+.pw input { padding-right: 4.2rem; }
+.pw-toggle { position: absolute; right: .5rem; top: 50%; translate: 0 -30%; background: none; border: 0; color: var(--indigo); font-weight: 700; cursor: pointer; font-size: .8rem; }
+/* ---------- footer ---------- */
+.footer { background: #14183a; color: #b9bfe0; padding: 3.5rem 0 0; }
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 2.5rem; padding-bottom: 2.5rem; }
+.footer h4 { color: #fff; margin-bottom: .8rem; font-size: 1rem; }
+.footer a { display: block; color: #b9bfe0; margin-bottom: .45rem; }
+.footer a.brand { display: inline-flex; color: #fff; }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,.1); padding: 1.2rem 0; font-size: .85rem; }
+
+/* ---------- AI chat widget ---------- */
+.chat-fab { position: fixed; right: 1.3rem; bottom: 1.3rem; z-index: 80; display: inline-flex; align-items: center; gap: .55rem; padding: .85rem 1.3rem; border: 0; border-radius: 999px; background: linear-gradient(135deg, #f43f5e, #7c3aed); color: #fff; font: 700 .95rem var(--font-body); cursor: pointer; box-shadow: 0 16px 36px -10px rgba(124,58,237,.8); transition: .2s; }
+.chat-fab:hover { transform: translateY(-3px) scale(1.03); }
+.chat { position: fixed; right: 1.3rem; bottom: 5.3rem; z-index: 90; width: min(390px, calc(100vw - 1.6rem)); height: min(580px, calc(100vh - 7rem)); background: #fff; border-radius: 24px; box-shadow: 0 30px 80px -20px rgba(40,30,110,.6); border: 1px solid var(--line); display: flex; flex-direction: column; overflow: hidden; animation: pop .25s ease; }
+.chat[hidden] { display: none; }
+@keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.chat-head { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.1rem; color: #fff; background: linear-gradient(135deg, #f43f5e, #7c3aed); }
+.chat-head small { display: block; opacity: .85; font-size: .78rem; }
+.chat-head button { background: rgba(255,255,255,.2); border: 0; color: #fff; width: 32px; height: 32px; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
+.chat-body { flex: 1; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: .6rem; background: #f6f7ff; }
+.msg { max-width: 88%; padding: .65rem .95rem; border-radius: 16px; font-size: .92rem; line-height: 1.45; white-space: pre-wrap; animation: slidein .25s ease; }
+.msg.bot { background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.msg.me { align-self: flex-end; background: linear-gradient(135deg, #4f46e5, #7c3aed); color: #fff; border-bottom-right-radius: 4px; }
+.msg.typing { color: var(--muted); font-style: italic; }
+.chat-item { display: flex; gap: .7rem; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: .5rem; color: var(--ink); text-decoration: none !important; transition: .15s; }
+.chat-item:hover { border-color: var(--indigo); transform: translateX(3px); }
+.chat-item img { width: 62px; height: 50px; border-radius: 9px; object-fit: cover; }
+.chat-item b { display: block; font-size: .88rem; line-height: 1.2; }
+.chat-item small { color: var(--muted); }
+.chat-chips { display: flex; gap: .4rem; flex-wrap: wrap; padding: .6rem 1rem 0; background: #fff; }
+.chat-chips button { background: #eef0ff; border: 1px solid #dcdfff; color: var(--indigo); border-radius: 999px; padding: .3rem .75rem; font: 700 .76rem var(--font-body); cursor: pointer; }
+.chat-chips button:hover { background: #dfe2ff; }
+.chat-form { display: flex; gap: .5rem; padding: .8rem 1rem 1rem; background: #fff; }
+.chat-form input { margin: 0; border-radius: 999px; }
+.chat-form .btn-primary { --t1: #f43f5e; --t2: #7c3aed; }
+
+/* ---------- reveal animation ---------- */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- toast, alerts, modal (new) ---------- */
+.toasts { position: fixed; left: 50%; top: 84px; translate: -50% 0; z-index: 120; display: grid; gap: .5rem; width: min(520px, 100% - 2rem); }
+.toast { padding: .8rem 1.1rem; border-radius: 14px; font-weight: 600; box-shadow: var(--shadow-lg); border: 1px solid; animation: slidein .25s ease; background: #fff; }
+.toast-success { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+.toast-error { background: #fff1f2; border-color: #fecdd3; color: #9f1239; }
+.toast-info { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+.form-error { background: #fff1f2; border: 1px solid #fecdd3; color: #9f1239; border-radius: 12px; padding: .7rem 1rem; margin-bottom: 1rem; font-weight: 600; font-size: .92rem; }
+.form-error[hidden] { display: none; }
+.field-error { color: #be123c; font-size: .82rem; font-weight: 600; margin-top: .3rem; line-height: 1.35; }
+.field-error::before { content: "⚠ "; }
+input.invalid, select.invalid, textarea.invalid { border-color: #e11d48 !important; background: #fff7f8 !important; }
+fieldset.invalid { outline: 2px solid #e11d48; outline-offset: 4px; border-radius: 14px; }
+
+.nav-badge { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; margin-left: .35rem; border-radius: 999px; background: #e11d48; color: #fff; font: 800 .72rem var(--font-body); animation: pulse 1.6s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(225,29,72,.55); } 70% { box-shadow: 0 0 0 9px rgba(225,29,72,0); } 100% { box-shadow: 0 0 0 0 rgba(225,29,72,0); } }
+.overdue-bar { background: linear-gradient(90deg, #be123c, #e11d48); color: #fff; font-weight: 600; text-align: center; padding: .65rem 1rem; font-size: .93rem; }
+.overdue-bar a { color: #fff; text-decoration: underline; margin-left: .5rem; font-weight: 800; }
+.alert { display: flex; gap: 1rem; align-items: flex-start; border-radius: 18px; padding: 1.1rem 1.3rem; border: 2px solid; margin-bottom: .9rem; }
+.alert .alert-ic { font-size: 1.7rem; line-height: 1; }
+.alert h3 { margin: 0 0 .2rem; font-size: 1.05rem; }
+.alert p { margin: 0; font-size: .95rem; }
+.alert-body { flex: 1; }
+.alert-danger { background: #fff1f2; border-color: #fb7185; color: #9f1239; animation: shake .6s ease 1; }
+.alert-danger h3 { color: #be123c; }
+.alert-warning { background: #fffbeb; border-color: #fbbf24; color: #78350f; }
+.alert-warning h3 { color: #b45309; }
+@keyframes shake { 20%, 60% { translate: -5px 0; } 40%, 80% { translate: 5px 0; } }
+.modal-back { position: fixed; inset: 0; background: rgba(20,24,58,.6); z-index: 200; display: grid; place-items: center; padding: 1rem; backdrop-filter: blur(3px); }
+.modal { background: #fff; border-radius: 26px; max-width: 480px; width: 100%; padding: 2rem; text-align: center; box-shadow: var(--shadow-lg); border-top: 8px solid #e11d48; animation: pop .25s ease; }
+.modal .big { font-size: 3rem; line-height: 1; margin-bottom: .6rem; }
+.modal h2 { color: #be123c; }
+.modal ul { text-align: left; padding-left: 1.1rem; color: var(--ink-2); }
+.pred-box, .preds { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: .7rem .85rem; font-size: .84rem; }
+.preds b { display: block; margin-bottom: .4rem; font-size: .8rem; color: var(--ink-2); }
+.pred-row { display: grid; grid-template-columns: 1fr auto; gap: 0 .6rem; margin-bottom: .45rem; }
+.pred-row .bar { grid-column: 1 / -1; height: 8px; }
+.chat-src { font-size: .72rem; color: var(--muted); align-self: flex-start; }
+
+@media (max-width: 960px) { .footer-grid { grid-template-columns: 1fr; } }
+@media (max-width: 880px) {
+  .nav-toggle { display: block; }
+  .nav-links { position: absolute; top: 70px; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; padding: .8rem 1.25rem 1.2rem; display: none; box-shadow: var(--shadow); }
+  .nav-links.open { display: flex; }
+  .nav-links .btn { text-align: center; }
+}
+@media (max-width: 640px) { .two { grid-template-columns: 1fr; } .chat-fab span { display: none; } .chat-fab { padding: .9rem; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal { opacity: 1; transform: none; } }
+
+/* the HTML "hidden" attribute must always win over display rules */
+[hidden] { display: none !important; }
+
+/* ===== auth.css ===== */
+/* ---------- auth ---------- */
+.auth { padding: 3rem 0 5rem; background: radial-gradient(700px 420px at 100% 0%, #e1e5ff, transparent 60%), radial-gradient(600px 400px at 0% 100%, #ffe6dc, transparent 60%), var(--bg); }
+.auth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; min-height: 580px; }
+.auth-grid.wide { grid-template-columns: .8fr 1.2fr; }
+.auth-side h1 { font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
+.auth-collage { position: relative; height: 250px; margin-top: 1.6rem; }
+.auth-collage img { position: absolute; width: 52%; border-radius: 20px; border: 5px solid #fff; box-shadow: var(--shadow-lg); aspect-ratio: 4/3; object-fit: cover; }
+.auth-collage img:nth-child(1) { left: 0; top: 0; transform: rotate(-6deg); }
+.auth-collage img:nth-child(2) { right: 0; top: 30px; transform: rotate(5deg); }
+.auth-collage img:nth-child(3) { left: 24%; bottom: -10px; transform: rotate(-1deg); }
+.ticks { list-style: none; padding: 0; margin: 1.2rem 0 0; display: grid; gap: .7rem; }
+.ticks li { padding-left: 2rem; position: relative; color: var(--ink-2); }
+.ticks li::before { content: "✓"; position: absolute; left: 0; top: 0; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: linear-gradient(135deg, #10b981, #14b8a6); color: #fff; font-size: .8rem; display: grid; place-items: center; }
+@media(max-width:900px){.su-grid{grid-template-columns:1fr}.su-grid .auth-collage{display:none}}
+.auth-card, .form-card { background: #fff; border: 1px solid var(--line); border-radius: 28px; padding: 2.2rem; box-shadow: var(--shadow-lg); }
+.auth-card h2 { margin-bottom: 1.2rem; }
+.demo-box { margin-top: 1.4rem; background: #f4f5ff; border: 1px dashed #aab0ff; border-radius: 16px; padding: .9rem 1rem; display: grid; gap: .3rem; font-size: .83rem; }
+
+/* account-type picker */
+.role-banner { display: flex; align-items: center; gap: 1rem; background: var(--tsoft); border-radius: 18px; padding: .8rem 1rem; margin: 0 0 1.2rem; }
+.role-banner img { width: 84px; height: 64px; object-fit: cover; border-radius: 12px; }
+.role-banner b { display: block; color: var(--tink); font: 800 1.05rem var(--font-head); }
+.role-banner small { color: var(--ink-2); font-size: .85rem; }
+.role-banner a { color: var(--tink); font-weight: 700; }
+.type-pick { border: 0; padding: 0; margin: 0 0 1.2rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+.type-pick legend { font: 700 .95rem var(--font-head); margin-bottom: .6rem; padding: 0; }
+.pick { margin: 0; cursor: pointer; display: block; }
+.pick input { position: absolute; opacity: 0; }
+.pick .pick-in { display: block; border: 2.5px solid var(--line); border-radius: 18px; overflow: hidden; transition: .15s; background: #fff; }
+.pick img { width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.pick .pick-text { display: block; padding: .6rem .7rem .75rem; }
+.pick b { display: block; font: 800 1rem var(--font-head); color: var(--ink); }
+.pick small { color: var(--muted); font-weight: 400; line-height: 1.3; display: block; }
+.pick:hover .pick-in { transform: translateY(-2px); }
+.pick-donor input:checked + .pick-in { border-color: #f43f5e; box-shadow: 0 0 0 4px rgba(244,63,94,.16); }
+.pick-renter input:checked + .pick-in { border-color: #4f46e5; box-shadow: 0 0 0 4px rgba(79,70,229,.16); }
+.pick-receiver input:checked + .pick-in { border-color: #059669; box-shadow: 0 0 0 4px rgba(5,150,105,.16); }
+.pick input:focus-visible + .pick-in { outline: 3px solid #93c5fd; }
+@media (max-width: 960px) { .auth-grid { grid-template-columns: 1fr; min-height: 0; } }
+@media (max-width: 640px) { .type-pick { grid-template-columns: 1fr; } .pick .pick-in { display: grid; grid-template-columns: 110px 1fr; align-items: center; } }
+
+.forgot { text-align: right; margin: -.4rem 0 1rem; font-size: .88rem; }
+.forgot a { color: var(--indigo); font-weight: 600; }
+.form-ok { background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 12px; padding: .8rem 1rem; margin-bottom: 1rem; font-weight: 600; }
+.form-ok[hidden] { display: none; }
+
+.admin-link { color: #be123c !important; font-weight: 700; }
+.renter-link { color: #4f46e5 !important; font-weight: 700; }
+.renter-link:hover { background: #eef0ff !important; }
+.back-bar { max-width: 1240px; margin: 0 auto; padding: .7rem 1.2rem 0; }
+.back-btn { display: inline-flex; align-items: center; gap: .4rem; border: 1.5px solid var(--line, #e5e7eb); background: #fff; color: #334155; font: 700 .9rem var(--font-body, system-ui); padding: .45rem 1rem .45rem .8rem; border-radius: 999px; cursor: pointer; box-shadow: 0 2px 8px rgba(15,23,42,.06); }
+.back-btn:hover { background: #f1f5f9; transform: translateX(-2px); }
+.admin-link:hover { background: #fff1f2 !important; }
+</style>
+</head>
+<body class="theme-receiver">
+  <header class="nav" id="site-header"></header>
+
+  <main>
+    <section class="auth">
+      <div class="container auth-grid wide su-grid">
+        <aside class="auth-side">
+          <span class="eyebrow">🏠 Become a receiver</span>
+          <h1>Receive the equipment you need, <span class="grad">free.</span></h1>
+          <ul class="ticks">
+            <li>Request donated equipment free of cost</li>
+            <li>Donor contact is shared after admin approval</li>
+            <li>Track every request from your dashboard</li>
+          </ul>
+          <div class="auth-collage" aria-hidden="true">
+            <img src="/img/kind/walker" alt="">
+            <img src="/img/kind/crutches" alt="">
+            <img src="/img/kind/wheelchair" alt="">
+          </div>
+        </aside>
+        <div class="auth-card">
+          <span class="eyebrow dark">Join the community</span>
+          <h2>Create your Receiver account</h2>
+          <div class="form-error" id="form-error" role="alert" hidden></div>
+
+          <form id="signup-form" novalidate>
+            <input type="hidden" id="account_type" value="receiver">
+            <div class="role-banner"><img src="/img/role/receiver" alt=""><div><b>Receiver account</b><small>Receivers get donated equipment free of cost.</small></div></div>
+
+            <label>Full name
+              <input type="text" id="name" placeholder="Your full name" required autocomplete="name" maxlength="60">
+            </label>
+            <div class="two">
+              <label>Email
+                <input type="email" id="email" placeholder="you@example.com" required autocomplete="email">
+              </label>
+              <label>Phone
+                <input type="tel" id="phone" placeholder="10-digit mobile number" required autocomplete="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}">
+              </label>
+            </div>
+            <div class="two">
+              <label>Password
+                <span class="pw">
+                  <input type="password" id="password" placeholder="8+ characters: A-Z, a-z, 0-9 and a symbol" minlength="8" required autocomplete="new-password">
+                  <button type="button" class="pw-toggle" aria-label="Show password">Show</button>
+                </span>
+              </label>
+              <label>Confirm password
+                <input type="password" id="confirm" placeholder="Repeat password" required autocomplete="new-password">
+              </label>
+            </div>
+            <button class="btn btn-primary btn-block btn-lg" id="submit" type="submit">Create Receiver account</button>
+          </form>
+          <p class="muted center-text" style="margin:1rem 0 0">Already registered? <a href="/login">Log in</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="site-footer"></footer>
+
+<script>
+/* ===== common.js ===== */
+/* CareLoop - shared front-end code: header, footer, API helper, overdue banner, AI chat widget */
+(function () {
+  'use strict';
+  var MS = window.MS = {};
+
+  /* ---------- helpers ---------- */
+  MS.esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  MS.date = function (iso) {
+    if (!iso) return '';
+    var d = new Date(iso + 'T00:00:00');
+    return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+  };
+  MS.money = function (n) { return '₹' + Number(n || 0).toLocaleString('en-IN'); };
+  MS.today = function () {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  };
+  MS.store = {
+    get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* ignore */ } }
+  };
+
+  MS.api = async function (url, opts) {
+    opts = opts || {};
+    var init = { method: opts.method || 'GET', credentials: 'same-origin', headers: {} };
+    if (opts.json !== undefined) {
+      init.method = opts.method || 'POST';
+      init.headers['Content-Type'] = 'application/json';
+      init.body = JSON.stringify(opts.json);
+    }
+    if (opts.form) { init.method = 'POST'; init.body = opts.form; }
+    var res, data = null;
+    try { res = await fetch(url, init); } catch (e) {
+      var ne = new Error('Cannot reach the server. Is it running?'); ne.status = 0; throw ne;
+    }
+    try { data = await res.json(); } catch (e) { /* not json */ }
+    if (!res.ok) {
+      var msg = data && data.detail;
+      if (typeof msg !== 'string') msg = 'Please check the details and try again.';
+      var err = new Error(msg); err.status = res.status; throw err;
+    }
+    return data;
+  };
+
+  MS.toast = function (msg, type) {
+    var wrap = document.getElementById('toasts');
+    if (!wrap) { wrap = document.createElement('div'); wrap.id = 'toasts'; wrap.className = 'toasts'; document.body.appendChild(wrap); }
+    var t = document.createElement('div');
+    t.className = 'toast toast-' + (type || 'info');
+    t.textContent = msg;
+    wrap.appendChild(t);
+    setTimeout(function () { t.style.transition = 'opacity .4s'; t.style.opacity = '0'; setTimeout(function () { t.remove(); }, 400); }, 4500);
+  };
+
+  var PIN = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+  MS.pin = PIN;
+
+  /* equipment card: picture, address and cost are always shown */
+  MS.card = function (it) {
+    var free = it.listing_type === 'donate';
+    return '<article class="card reveal">' +
+      '<a class="equip-img" href="/item?id=' + it.id + '"><img src="' + MS.esc(it.image) + '" alt="' + MS.esc(it.name) + '" loading="lazy">' +
+      '<span class="badge ' + (free ? 'badge-free' : 'badge-rent') + '">' + (free ? 'FREE · DONATION' : 'FOR RENT') + '</span></a>' +
+      '<div class="equip-body"><span class="chip">' + MS.esc(it.category_label) + '</span>' +
+      '<h3><a href="/item?id=' + it.id + '">' + MS.esc(it.name) + '</a></h3>' +
+      '<p class="loc">' + PIN + '<span>' + MS.esc(it.address) + ', ' + MS.esc(it.city) + '</span></p>' +
+      '<div class="equip-foot"><span class="price' + (free ? ' price-free' : '') + '">' + MS.esc(it.price_label) + '</span>' +
+      '<a class="btn btn-soft btn-sm" href="/item?id=' + it.id + '">' + (free ? 'Request' : 'Rent') + ' →</a></div></div></article>';
+  };
+  MS.mini = function (it) {
+    return '<a class="mini" href="/item?id=' + it.id + '"><img src="' + MS.esc(it.image) + '" alt="" loading="lazy"><div><b>' +
+      MS.esc(it.name) + '</b><small>' + MS.esc(it.city) + '</small><span class="price' + (it.listing_type === 'donate' ? ' price-free' : '') + '">' +
+      MS.esc(it.price_label) + '</span></div></a>';
+  };
+
+  /* ---------- scroll reveal + counters ---------- */
+  var io = null;
+  MS.reveal = function (root) {
+    var els = (root || document).querySelectorAll('.reveal:not(.in)');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    if (!io) io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: .1 });
+    els.forEach(function (e) { io.observe(e); });
+  };
+  MS.countUp = function (el, end) {
+    end = Number(end) || 0;
+    var start = performance.now();
+    (function tick(now) {
+      var p = Math.min((now - start) / 800, 1);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(tick);
+    })(start);
+  };
+
+  /* ---------- header / footer ---------- */
+  var LOGO = '<span class="brand-mark"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.6-5.9"/><path d="M20.5 3.5v4h-4"/><path d="M12 9v6M9 12h6"/></svg></span>';
+
+  function renderHeader(me) {
+    var h = document.getElementById('site-header');
+    if (!h) return;
+    var u = me.user, p = location.pathname;
+    var act = function (href) { return p === href ? ' class="active"' : ''; };
+    var html = '<div class="container nav-inner"><a class="brand" href="/">' + LOGO + '<span>Care<b>Loop</b></span></a>' +
+      '<button class="nav-toggle" id="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>' +
+      '<nav class="nav-links" id="nav-links">' +
+      '<a href="/"' + act('/') + '>Home</a><a href="/equipment"' + act('/equipment') + '>Equipment</a>' +
+      '';
+    if (u) {
+      var badge = me.overdue_count > 0 ? '<span class="nav-badge" title="Overdue rentals">' + me.overdue_count + '</span>' : '';
+      html += (u.role === 'member' || u.role === 'admin' ? '<a href="/donate"' + act('/donate') + '>Rent out / Donate</a>' : '') +
+        '<a href="' + u.dashboard + '"' + act(u.dashboard) + '>My dashboard' + badge + '</a>' +
+        '<span class="role-pill">' + MS.esc(u.role_label) + '</span>' +
+        '<button class="btn btn-ghost btn-sm" id="logout-btn" type="button">Log out</button>';
+    } else {
+      html += '<a class="btn btn-ghost btn-sm" href="/login">Log in</a>' +
+        '<a class="btn btn-primary btn-sm" style="--t1:#f43f5e;--t2:#7c3aed" href="/signup">Sign up</a>';
+    }
+    h.innerHTML = html + '</nav></div>';
+    if (!/^\/(index\.html)?$/.test(location.pathname) && !/index\.html$/.test(location.href.split('?')[0]) && !document.getElementById('back-bar')) {
+      var bb = document.createElement('div'); bb.className = 'back-bar'; bb.id = 'back-bar';
+      bb.innerHTML = '<button type="button" class="back-btn" aria-label="Go back">← Back</button>';
+      h.insertAdjacentElement('afterend', bb);
+      bb.firstChild.addEventListener('click', function () {
+        if (history.length > 1 && document.referrer) history.back(); else location.href = (u && u.dashboard) || '/';
+      });
+    }
+    var t = document.getElementById('nav-toggle'), l = document.getElementById('nav-links');
+    t.addEventListener('click', function () { var o = l.classList.toggle('open'); t.setAttribute('aria-expanded', o); });
+    var lo = document.getElementById('logout-btn');
+    if (lo) lo.addEventListener('click', async function () {
+      try { await MS.api('/api/logout', { method: 'POST' }); } catch (e) { /* ignore */ }
+      location.href = '/';
+    });
+  }
+
+  function renderFooter() {
+    var f = document.getElementById('site-footer');
+    if (!f) return;
+    f.innerHTML = '<div class="container footer-grid"><div><a class="brand brand-light" href="/">' + LOGO + '<span>Care<b>Loop</b></span></a>' +
+      '<p style="margin-top:.8rem">An AI-powered medical equipment rental and donation system. Describe the symptoms, get the equipment, rent it or receive it free.</p></div>' +
+      '<div><h4>Explore</h4><a href="/equipment">Browse equipment</a><a href="/donate">Rent out / Donate equipment</a><a href="/signup">Create an account</a><a href="/login">Log in</a><a href="/login?role=admin">Admin login</a></div>' +
+      '<div><h4>Good to know</h4><p>The AI assistant only suggests equipment from the symptoms you describe. It is not a doctor, so please ask a medical professional for a diagnosis.</p></div></div>' +
+      '<div class="container footer-bottom">© ' + new Date().getFullYear() + ' CareLoop · College project · All addresses and people shown are sample data.</div>';
+  }
+
+  function overdueBar(me) {
+    if (!(me.overdue_count > 0)) return;
+    var h = document.getElementById('site-header');
+    if (!h || document.querySelector('.overdue-bar')) return;
+    var b = document.createElement('div');
+    b.className = 'overdue-bar';
+    b.setAttribute('role', 'alert');
+    b.innerHTML = '⚠️ You have ' + me.overdue_count + ' overdue rental' + (me.overdue_count > 1 ? 's' : '') +
+      '. Please return the equipment now.' + (location.pathname === '/member' ? '' : '<a href="/member">View details →</a>');
+    h.insertAdjacentElement('afterend', b);
+  }
+
+  /* ---------- who is logged in ---------- */
+  MS.ready = MS.api('/api/me').catch(function () { return { user: null, overdue_count: 0 }; }).then(function (me) {
+    MS.me = me;
+    return me;
+  });
+
+  /* dashboards: send people to the right place */
+  MS.requireRole = function (role) {
+    if (location.protocol === 'file:') return new Promise(function () {});   // opened as a file: stay here, help text appears
+    return MS.ready.then(function (me) {
+      if (!me.user) { location.replace('/login?next=' + encodeURIComponent(location.pathname)); return new Promise(function () {}); }
+      if (me.user.role !== role) { location.replace(me.user.dashboard); return new Promise(function () {}); }
+      return me;
+    });
+  };
+
+  MS.sidebar = function (user, links) {
+    var ini = MS.esc((user.name || '?').trim().charAt(0).toUpperCase());
+    return '<div class="side-user"><div class="avatar">' + ini + '</div><strong>' + MS.esc(user.name) + '</strong>' +
+      '<small>' + MS.esc(user.email) + '</small><br><span class="role-pill">' + MS.esc(user.role_label) + '</span></div>' +
+      '<nav class="side-nav">' + links.map(function (l) {
+        return l === '-' ? '<hr>' : '<a href="' + l[0] + '"><span class="ico">' + l[1] + '</span>' + l[2] + '</a>';
+      }).join('') + '<hr><button type="button" id="side-logout"><span class="ico">🚪</span>Log out</button></nav>';
+  };
+  MS.bindSidebar = function () {
+    var b = document.getElementById('side-logout');
+    if (b) b.addEventListener('click', async function () {
+      try { await MS.api('/api/logout', { method: 'POST' }); } catch (e) { /* ignore */ }
+      location.href = '/';
+    });
+  };
+
+  MS.statusPill = function (s) { return '<span class="status s-' + MS.esc(s) + '">' + MS.esc(s.charAt(0).toUpperCase() + s.slice(1)) + '</span>'; };
+
+  /* ---------- AI assistant widget ---------- */
+  var chatBox, chatBody, chatInput, chatChips, greeted = false, busy = false;
+
+  function buildChat() {
+    var fab = document.createElement('button');
+    fab.className = 'chat-fab'; fab.id = 'chat-fab'; fab.type = 'button';
+    fab.innerHTML = '🤖 <span>Ask the AI</span>';
+    var box = document.createElement('div');
+    box.className = 'chat'; box.id = 'chat'; box.hidden = true;
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'AI equipment assistant');
+    box.innerHTML = '<div class="chat-head"><div><strong>CareLoop AI assistant</strong><small>Finds equipment from symptoms</small></div>' +
+      '<button type="button" id="chat-close" aria-label="Close">×</button></div>' +
+      '<div class="chat-body" id="chat-body"></div>' +
+      '<div class="chat-chips" id="chat-chips">' +
+      '<button type="button">My father cannot walk properly</button><button type="button">Broken leg, need support</button>' +
+      '<button type="button">Breathing trouble at night</button><button type="button">What if my rental is overdue?</button></div>' +
+      '<form class="chat-form" id="chat-form" autocomplete="off"><input type="text" id="chat-input" maxlength="300" placeholder="Describe the symptoms…" aria-label="Your message">' +
+      '<button class="btn btn-primary btn-sm" type="submit">Send</button></form>';
+    document.body.appendChild(fab);
+    document.body.appendChild(box);
+    chatBox = box; chatBody = box.querySelector('#chat-body'); chatInput = box.querySelector('#chat-input'); chatChips = box.querySelector('#chat-chips');
+    fab.addEventListener('click', function () { chatBox.hidden ? MS.openChat() : closeChat(); });
+    box.querySelector('#chat-close').addEventListener('click', closeChat);
+    box.querySelector('#chat-form').addEventListener('submit', function (e) {
+      e.preventDefault(); var v = chatInput.value; chatInput.value = ''; send(v);
+    });
+    chatChips.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { send(b.textContent); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeChat(); });
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest && e.target.closest('[data-open-chat]');
+      if (t) { e.preventDefault(); MS.openChat(); }
+    });
+  }
+  function add(text, who) {
+    var d = document.createElement('div');
+    d.className = 'msg ' + who; d.textContent = text;
+    chatBody.appendChild(d); chatBody.scrollTop = chatBody.scrollHeight;
+    return d;
+  }
+  function addPredictions(preds, source) {
+    if (!preds || !preds.length) return;
+    var d = document.createElement('div');
+    d.className = 'preds';
+    d.innerHTML = '<b>' + (source === 'model' ? 'Equipment suggested by TF-IDF cosine similarity' : 'Equipment suggested (keyword rules)') + '</b>' +
+      preds.map(function (p) {
+        var pct = Math.round((p.confidence || 0) * 100);
+        return '<div class="pred-row"><span>' + MS.esc(p.equipment) + '</span><span>' + pct + '%</span><div class="bar"><i style="width:' + Math.min(pct * 2, 100) + '%"></i></div>' + (p.condition ? '<small style="grid-column:1/-1;color:var(--muted)">Similar to: ' + MS.esc(p.condition) + '</small>' : '') + '</div>';
+      }).join('');
+    chatBody.appendChild(d);
+  }
+  function addItems(items) {
+    items.forEach(function (it) {
+      var a = document.createElement('a');
+      a.className = 'chat-item'; a.href = it.url;
+      a.innerHTML = '<img src="' + MS.esc(it.image) + '" alt=""><div><b>' + MS.esc(it.name) + '</b><small>' + MS.esc(it.price) + ' · ' + MS.esc(it.city) + '</small></div>';
+      chatBody.appendChild(a);
+    });
+  }
+  MS.openChat = function (text) {
+    if (!chatBox) return;
+    chatBox.hidden = false;
+    if (!greeted) {
+      greeted = true;
+      add('Hi! Tell me the symptoms or the problem in your own words and I will suggest the medical equipment that can help. I can also explain how renting, donating and due dates work.', 'bot');
+    }
+    if (text) send(text); else setTimeout(function () { chatInput.focus(); }, 50);
+  };
+  function closeChat() { if (chatBox) chatBox.hidden = true; }
+
+  async function send(text) {
+    text = (text || '').trim();
+    if (!text || busy) return;
+    busy = true;
+    add(text, 'me');
+    chatChips.style.display = 'none';
+    var typing = add('Thinking…', 'bot typing');
+    try {
+      var data = await MS.api('/api/assistant', { json: { message: text } });
+      typing.remove();
+      add(data.reply, 'bot');
+      addPredictions(data.predictions, data.source);
+      if (data.items && data.items.length) addItems(data.items);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    } catch (e) {
+      typing.remove();
+      add('Sorry, I could not reach the server. Please try again.', 'bot');
+    }
+    busy = false;
+  }
+
+  /* ---------- password show/hide (login + signup) ---------- */
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('.pw-toggle');
+    if (!btn) return;
+    var input = btn.parentElement.querySelector('input');
+    var show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    btn.textContent = show ? 'Hide' : 'Show';
+  });
+
+  /* ---------- opened by double-clicking the .html file instead of through the server ---------- */
+  if (location.protocol === 'file:') {
+    var warn = document.createElement('div');
+    warn.className = 'overdue-bar';
+    warn.style.background = '#4f46e5';
+    warn.innerHTML = 'ℹ️ You opened this file directly, so only the design is shown. Start the server with <b>uvicorn main:app --reload</b> and open <b>http://127.0.0.1:8000</b> to see the data, login and AI assistant.';
+    document.body.insertBefore(warn, document.body.firstChild);
+  }
+
+  /* ---------- dashboard still "Loading…" after 5 seconds? tell the person why ---------- */
+  setTimeout(function () {
+    var app = document.getElementById('app');
+    if (!app || !app.querySelector('.dash-pad') || app.textContent.indexOf('Loading') === -1) return;
+    var viaServer = location.protocol !== 'file:' && location.port === '8000';
+    app.innerHTML = '<div class="dash-pad"><h2>This page could not load.</h2><p>' +
+      (viaServer ? 'You may not be logged in, or the server stopped. <a href="/login">Log in again</a>.'
+                 : 'Open the site through the server: run <b>uvicorn main:app --reload</b>, then go to <b>http://127.0.0.1:8000</b> and log in. Opening the file directly (or with Live Server) cannot load the dashboard.') +
+      '</p></div>';
+  }, 5000);
+
+  /* ---------- start ---------- */
+  renderFooter();
+  buildChat();
+  MS.reveal();
+  MS.ready.then(function (me) { renderHeader(me); overdueBar(me); });
+})();
+</script>
+<script>
+/* ===== field validation helper: shows the error under the input box ===== */
+window.FV = (function () {
+  function anchor(el) { return el.closest('.pw') || el; }
+  function clearOne(el) {
+    el.classList.remove('invalid'); el.removeAttribute('aria-invalid');
+    var n = anchor(el).nextElementSibling;
+    if (n && n.classList.contains('field-error')) n.remove();
+  }
+  function set(el, msg) {
+    clearOne(el);
+    el.classList.add('invalid'); el.setAttribute('aria-invalid', 'true');
+    var d = document.createElement('div'); d.className = 'field-error'; d.setAttribute('role', 'alert'); d.textContent = msg;
+    anchor(el).insertAdjacentElement('afterend', d);
+    var ev = el.tagName === 'FIELDSET' ? 'change' : 'input';
+    el.addEventListener(ev, function once() { clearOne(el); el.removeEventListener(ev, once); });
+    el.addEventListener('change', function once2() { clearOne(el); el.removeEventListener('change', once2); });
+  }
+  function clearAll(form) {
+    form.querySelectorAll('.invalid').forEach(clearOne);
+    form.querySelectorAll('.field-error').forEach(function (n) { n.remove(); });
+  }
+  /* checks = [[element, function returning an error text or ''], ...]; true when everything is fine */
+  function run(form, checks) {
+    clearAll(form);
+    var first = null;
+    checks.forEach(function (c) {
+      var msg = c[1]();
+      if (msg) { set(c[0], msg); if (!first) first = c[0]; }
+    });
+    if (first) { first.scrollIntoView({ block: 'center', behavior: 'smooth' }); if (first.focus && first.tagName !== 'FIELDSET') first.focus({ preventScroll: true }); }
+    return !first;
+  }
+  /* server error -> put it under the matching field, else return false so the caller can show a banner */
+  function server(msg, map) {
+    for (var i = 0; i < map.length; i++) { if (map[i][0].test(msg)) { set(map[i][1], msg); map[i][1].scrollIntoView({ block: 'center', behavior: 'smooth' }); return true; } }
+    return false;
+  }
+  var RE = { email: /^[A-Za-z0-9]+(?:[._%+\-][A-Za-z0-9]+)*@(?:[A-Za-z0-9](?:[A-Za-z0-9\-]*[A-Za-z0-9])?\.)+[A-Za-z]{2,}$/, phone: /^[0-9]{10}$/ };
+  /* error under a box appears when the person LEAVES that box after typing in it (not while typing, not before) */
+  function live(rules) {
+    rules.forEach(function (r) {
+      var el = r[0], fn = r[1];
+      if (!el || el.tagName === 'FIELDSET') return;
+      var done = function () { if (!el.dataset.typed) return; clearOne(el); var msg = fn(); if (msg) set(el, msg); };
+      el.addEventListener('input', function () { el.dataset.typed = '1'; });
+      el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'blur', function () { if (el.tagName === 'SELECT') el.dataset.typed = '1'; done(); });
+      el.__recheck = done;
+    });
+  }
+  /* stop the browser dropping down saved e-mails and passwords */
+  function quiet(form) {
+    form.setAttribute('autocomplete', 'off');
+    form.querySelectorAll('input:not([type=radio]):not([type=checkbox]):not([type=file]):not([type=hidden])').forEach(function (i) {
+      i.setAttribute('autocomplete', i.type === 'password' ? 'new-password' : 'off');
+      i.readOnly = true;
+      var open = function () { i.readOnly = false; };
+      ['focus', 'pointerdown', 'touchstart', 'keydown'].forEach(function (ev) { i.addEventListener(ev, open, { once: true }); });
+    });
+  }
+  return { set: set, clearAll: clearAll, run: run, server: server, live: live, quiet: quiet, RE: RE };
+})();
+</script>
+<script>
+/* ===== signup.js ===== */
+/* Create-account page */
+(function () {
+  'use strict';
+  var form = document.getElementById('signup-form'), err = document.getElementById('form-error');
+  var btn = document.getElementById('submit');
+  var $ = function (id) { return document.getElementById(id); };
+
+
+  $('phone').addEventListener('input', function () { this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10); });
+  function show(msg) { err.textContent = msg; err.hidden = false; err.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+
+  var rules = [
+      [$('name'), function () { return !$('name').value.trim() ? 'Please enter your full name.' : ($('name').value.trim().length < 2 || !/^[A-Za-z\u00C0-\u024F\u0D00-\u0D7F][A-Za-z\u00C0-\u024F\u0D00-\u0D7F .'\-]*$/.test($('name').value.trim()) ? 'Use letters only in your name (no numbers or symbols).' : ''); }],
+      [$('email'), function () { return !$('email').value.trim() ? 'Please enter your email.' : (FV.RE.email.test($('email').value.trim()) ? '' : 'Please enter a valid email address, like name@example.com.'); }],
+      [$('phone'), function () { return !$('phone').value.trim() ? 'Please enter your phone number.' : (FV.RE.phone.test($('phone').value.trim()) ? '' : 'Phone number must be exactly 10 digits (numbers only, no letters).'); }],
+      [$('password'), function () { var p = $('password').value; return p.length < 8 ? 'Password must be at least 8 characters.' : (!/[a-z]/.test(p) ? 'Password needs at least one lowercase letter.' : (!/[A-Z]/.test(p) ? 'Password needs at least one uppercase letter.' : (!/[0-9]/.test(p) ? 'Password needs at least one number.' : (!/[^A-Za-z0-9]/.test(p) ? 'Password needs at least one special character, like @ # $ % & !' : '')))); }],
+      [$('confirm'), function () { return !$('confirm').value ? 'Please type the password again.' : ($('password').value !== $('confirm').value ? 'Passwords do not match.' : ''); }]
+    ];
+  FV.live(rules);
+  $('password').addEventListener('blur', function () { if ($('confirm').__recheck) $('confirm').__recheck(); });
+  FV.quiet(form);
+
+  form.addEventListener('submit', async function (e) {
+    e.preventDefault();
+    err.hidden = true;
+    var body = { account_type: 'receiver', name: $('name').value, email: $('email').value,
+                 phone: $('phone').value, password: $('password').value, confirm: $('confirm').value };
+    body.name = body.name.trim(); body.email = body.email.trim(); body.phone = body.phone.trim();
+    if (!FV.run(form, rules)) return;
+    btn.disabled = true; btn.textContent = 'Creating account…';
+    try {
+      var d = await MS.api('/api/signup', { json: body });
+      location.href = d.redirect;
+    } catch (ex) {
+      if (!FV.server(ex.message, [[/phone/i, $('phone')], [/email|already/i, $('email')], [/name/i, $('name')], [/password/i, $('password')]])) show(ex.message);
+      btn.disabled = false; btn.textContent = 'Create Receiver account';
+    }
+  });
+})();
+</script>
+</body>
+</html>
